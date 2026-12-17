@@ -1,26 +1,30 @@
 ﻿using AcSaveConverter.Editors;
+using AcSaveConverter.Editors.Ac4Editor;
 using AcSaveConverter.Editors.AcfaEditor;
 using AcSaveConverter.Resources;
 using System;
-using System.Collections.Generic;
 
 namespace AcSaveConverter.Interface
 {
     public class EditorHandler : IDisposable
     {
-        public readonly List<IEditorScreen> Editors;
+        public readonly IEditorScreen[] Editors;
         public IEditorScreen FocusedEditor;
 
+        public Ac4EditorScreen Ac4Editor;
         public AcfaEditorScreen AcfaEditor;
         private bool disposedValue;
 
         public EditorHandler(ResourceHandler resourceHandler)
         {
+           
+            Ac4Editor = new Ac4EditorScreen();
             AcfaEditor = new AcfaEditorScreen(resourceHandler);
-            FocusedEditor = AcfaEditor;
+            FocusedEditor = Ac4Editor;
 
             Editors =
             [
+                Ac4Editor,
                 AcfaEditor
             ];
         }

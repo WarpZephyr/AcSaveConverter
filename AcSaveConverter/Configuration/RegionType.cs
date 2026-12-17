@@ -15,6 +15,11 @@
         /// <summary>
         /// Europe
         /// </summary>
-        EU
+        EU,
+
+        /// <summary>
+        /// Korea
+        /// </summary>
+        KR
     }
 }

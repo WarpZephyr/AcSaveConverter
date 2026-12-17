@@ -26,6 +26,14 @@ namespace AcSaveConverter.Editors.AcfaEditor.Popups
 
         static ExportPopup()
         {
+            var ac4HintCache = new Dictionary<RegionType, string>
+            {
+                { RegionType.US, "BLUS30027" },
+                { RegionType.JP, "BLJM60012" },
+                { RegionType.EU, "BLES00039" },
+                { RegionType.KR, "BLKS20001" }
+            };
+
             var acfaHintCache = new Dictionary<RegionType, string>
             {
                 { RegionType.US, "BLUS30187" },
@@ -35,6 +43,7 @@ namespace AcSaveConverter.Editors.AcfaEditor.Popups
 
             var hintCache = new Dictionary<GameType, Dictionary<RegionType, string>>
             {
+                {GameType.ArmoredCore4, ac4HintCache },
                 {GameType.ArmoredCoreForAnswer, acfaHintCache }
             };
 

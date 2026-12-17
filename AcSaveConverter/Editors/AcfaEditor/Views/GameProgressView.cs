@@ -8,24 +8,32 @@ using System;
 
 namespace AcSaveConverter.Editors.AcfaEditor.Views
 {
-    public class GameProgressView
+    public class GameProgressView : IView
     {
+        public const string WindowTitle = "Game Progress##ArmoredCoreForAnswer";
+
         private GameProgress Data;
+        private bool disposedValue;
+
+        string IView.WindowTitle => WindowTitle;
 
         public GameProgressView()
         {
             Data = new GameProgress();
         }
 
-        public void Display()
+        public bool Display()
         {
+            bool visible = false;
             EditorDecorator.SetupWindow();
-            if (ImGui.Begin("Game Progress"))
+            if (ImGui.Begin(WindowTitle))
             {
+                visible = true;
                 ShowProperties(Data);
             }
 
             ImGui.End();
+            return visible;
         }
 
         private void ShowProperties(GameProgress data)
@@ -138,5 +146,29 @@ namespace AcSaveConverter.Editors.AcfaEditor.Views
 
         public GameProgress GetData()
             => Data;
+
+        #region IDisposable
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposedValue)
+            {
+                if (disposing)
+                {
+
+                }
+
+                disposedValue = true;
+            }
+        }
+
+        public void Dispose()
+        {
+            // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
+            Dispose(disposing: true);
+            GC.SuppressFinalize(this);
+        }
+
+        #endregion
     }
 }

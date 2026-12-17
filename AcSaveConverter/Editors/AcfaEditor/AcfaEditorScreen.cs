@@ -21,18 +21,24 @@ namespace AcSaveConverter.Editors.AcfaEditor
         public string EditorName
             => "Acfa Save Editor";
 
+        private readonly IView[] Views;
         private readonly DesignView DesignView;
         private readonly GameProgressView GameProgressView;
         private readonly OptionsSettingsView OptionsSettingsView;
         private readonly PlayerDataView PlayerDataView;
         private readonly DesignDocumentView DesignDocumentView;
         private readonly PaintView PaintView;
+
         private readonly ExportPopup ExportPopup;
         private readonly AcColorSetPopup ColorPopup;
+        private string LastOpenViewTitle;
+        private bool WasVisible;
         private bool disposedValue;
 
         public AcfaEditorScreen(ResourceHandler resourceHandler)
         {
+            LastOpenViewTitle = DesignView.WindowTitle;
+
             ExportPopup = new ExportPopup();
             ExportPopup.ExportPressed += ExportPressed;
 
@@ -44,6 +50,16 @@ namespace AcSaveConverter.Editors.AcfaEditor
             PlayerDataView = new PlayerDataView();
             DesignDocumentView = new DesignDocumentView(resourceHandler, ColorPopup);
             PaintView = new PaintView();
+
+            Views =
+            [
+                DesignView,
+                GameProgressView,
+                OptionsSettingsView,
+                PlayerDataView,
+                DesignDocumentView,
+                PaintView
+            ];
         }
 
         public void Update(float deltaTime)
@@ -257,26 +273,31 @@ namespace AcSaveConverter.Editors.AcfaEditor
 
         #region Gui
 
-        public void OnGui()
+        public void OnGui(bool isVisible)
         {
-            var scale = DPI.Current.GetUIScale();
-
-            // Docking setup
-            Vector2 wins = ImGui.GetWindowSize();
-            Vector2 winp = ImGui.GetWindowPos();
-            winp.Y += 20.0f * scale;
-            wins.Y -= 20.0f * scale;
-            ImGui.SetNextWindowPos(winp);
-            ImGui.SetNextWindowSize(wins);
             var dsid = ImGui.GetID($"DockSpace_{nameof(AcfaEditorScreen)}");
-            ImGui.DockSpace(dsid, Vector2.Zero);
+            if (!isVisible)
+            {
+                WasVisible = false;
+                ImGui.DockSpace(dsid, Vector2.Zero, ImGuiDockNodeFlags.KeepAliveOnly);
+                return;
+            }
 
-            DesignView.Display();
-            GameProgressView.Display();
-            OptionsSettingsView.Display();
-            PlayerDataView.Display();
-            DesignDocumentView.Display();
-            PaintView.Display();
+            ImGui.DockSpace(dsid, Vector2.Zero);
+            foreach (var view in Views)
+            {
+                if (view.Display() && WasVisible)
+                {
+                    LastOpenViewTitle = view.WindowTitle;
+                }
+            }
+
+            if (!WasVisible)
+            {
+                ImGui.SetWindowFocus(LastOpenViewTitle);
+                WasVisible = true;
+            }
+
             ExportPopup.Display();
             ColorPopup.Display();
         }

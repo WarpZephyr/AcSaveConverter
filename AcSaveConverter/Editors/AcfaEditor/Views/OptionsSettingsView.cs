@@ -6,24 +6,32 @@ using System;
 
 namespace AcSaveConverter.Editors.AcfaEditor.Views
 {
-    public class OptionsSettingsView
+    public class OptionsSettingsView : IView
     {
+        public const string WindowTitle = "Options/Settings##ArmoredCoreForAnswer";
+
         private OptionsSettings Data;
+        private bool disposedValue;
+
+        string IView.WindowTitle => WindowTitle;
 
         public OptionsSettingsView()
         {
             Data = new OptionsSettings();
         }
 
-        public void Display()
+        public bool Display()
         {
+            bool visible = false;
             EditorDecorator.SetupWindow();
-            if (ImGui.Begin("Options/Settings"))
+            if (ImGui.Begin(WindowTitle))
             {
+                visible = true;
                 ShowProperties(Data);
             }
 
             ImGui.End();
+            return visible;
         }
 
         private void ShowProperties(OptionsSettings data)
@@ -240,5 +248,29 @@ namespace AcSaveConverter.Editors.AcfaEditor.Views
 
         public OptionsSettings GetData()
             => Data;
+
+        #region IDisposable
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposedValue)
+            {
+                if (disposing)
+                {
+
+                }
+
+                disposedValue = true;
+            }
+        }
+
+        public void Dispose()
+        {
+            // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
+            Dispose(disposing: true);
+            GC.SuppressFinalize(this);
+        }
+
+        #endregion
     }
 }

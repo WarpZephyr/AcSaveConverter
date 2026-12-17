@@ -89,28 +89,23 @@ namespace AcSaveConverter
                 ImGui.EndMainMenuBar();
             }
 
+            WindowHandler.OnGui();
             if (FrameCount < 2)
             {
-                // Why is ImGui so deadset on focusing the last window here no matter what unless I do this
                 ImGui.SetNextWindowFocus();
             }
 
-            WindowHandler.OnGui();
             foreach (var editor in EditorHandler.Editors)
             {
                 ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, Vector2.Zero);
-                if (ImGui.Begin(editor.EditorName))
-                {
-                    ImGui.PopStyleVar(1);
-                    editor.OnGui();
-                    ImGui.End();
+                bool isVisible = ImGui.Begin(editor.EditorName);
+                ImGui.PopStyleVar(1);
+
+                if (isVisible)
                     EditorHandler.FocusedEditor = editor;
-                }
-                else
-                {
-                    ImGui.PopStyleVar(1);
-                    ImGui.End();
-                }
+
+                editor.OnGui(isVisible);
+                ImGui.End();
             }
 
             if (FrameCount < 2)

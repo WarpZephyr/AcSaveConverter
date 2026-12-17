@@ -16,14 +16,18 @@ using System.Runtime.CompilerServices;
 
 namespace AcSaveConverter.Editors.AcfaEditor.Views
 {
-    public class DesignView : IDisposable
+    public class DesignView : IView
     {
+        public const string WindowTitle = "Design##ArmoredCoreForAnswer";
+
         private readonly ResourceHandler ResourceHandler;
         private readonly AcColorSetPopup ColorPopup;
 
         private Design Data;
         private TextureHandle ThumbnailCache;
         private bool disposedValue;
+
+        string IView.WindowTitle => WindowTitle;
 
         public DesignView(ResourceHandler resourceHandler, AcColorSetPopup colorPopup)
         {
@@ -39,11 +43,13 @@ namespace AcSaveConverter.Editors.AcfaEditor.Views
             ThumbnailCache = ResourceHandler.LoadDDS(Data.Thumbnail.GetDdsBytes());
         }
 
-        public void Display()
+        public bool Display()
         {
+            bool visible = false;
             EditorDecorator.SetupWindow();
-            if (ImGui.Begin("Design"))
+            if (ImGui.Begin(WindowTitle))
             {
+                visible = true;
                 DisplayDesign("CurrentDesign", Data, ThumbnailCache, ResourceHandler.GetDefaultThumbnail(), ColorPopup, out bool thumbnailUpdate);
                 if (thumbnailUpdate)
                 {
@@ -52,6 +58,7 @@ namespace AcSaveConverter.Editors.AcfaEditor.Views
             }
 
             ImGui.End();
+            return visible;
         }
 
         #region Inner Gui

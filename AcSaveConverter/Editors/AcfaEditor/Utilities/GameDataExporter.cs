@@ -35,10 +35,10 @@ namespace AcSaveConverter.Editors.AcfaEditor.Utilities
             optionsSettings.Write(Path.Combine(folder, "OSET.DAT"));
             playerData.Write(Path.Combine(folder, "PDATA.DAT"));
 
-            string iconName = Path.Combine("ArmoredCoreForAnswer", "icon1.png");
+            string iconName = Path.Combine("ArmoredCoreForAnswer", "icon0_game.png");
             AssetPath.CopyImageTo(iconName, "ICON0.PNG", folder);
 
-            string picName = Path.Combine("ArmoredCoreForAnswer", "pic1.png");
+            string picName = Path.Combine("ArmoredCoreForAnswer", "pic1_game.png");
             AssetPath.CopyImageTo(picName, "PIC1.PNG", folder);
 
             string nameFormat;
@@ -70,7 +70,7 @@ namespace AcSaveConverter.Editors.AcfaEditor.Utilities
 
             apgd.Write(Path.Combine(folder, "APGD.DAT"));
 
-            string thumbnailName = Path.Combine("ArmoredCoreForAnswer", "icon360.png");
+            string thumbnailName = Path.Combine("ArmoredCoreForAnswer", "icon_360.png");
             AssetPath.CopyImageTo(thumbnailName, "__thumbnail.png", folder);
 
             var content = BuildContent(folder, design, playerData);
@@ -104,7 +104,7 @@ namespace AcSaveConverter.Editors.AcfaEditor.Utilities
             float hour = playTimeSeconds / 3600;
             float minute = playTimeSeconds / 60 % 60;
             float second = playTimeSeconds % 60;
-            return $"PLAY TIME: {hour:00}：{minute:00}：{second:00}\r\n{nameFormat}: {name}\r\nAC: {acName}\r\nTOTAL RANK: {totalRank}";
+            return $"PLAY TIME: {hour:00}：{minute:00}：{second:00}\n{nameFormat}: {name}\nAC: {acName}\nTOTAL RANK: {totalRank}";
         }
 
         private static ParamSfo BuildParamSfo(string folder, string detail, string subTitle)

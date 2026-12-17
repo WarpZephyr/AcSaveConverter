@@ -13,13 +13,17 @@ using System.IO;
 
 namespace AcSaveConverter.Editors.AcfaEditor.Views
 {
-    public class DesignDocumentView : IDisposable
+    public class DesignDocumentView : IView
     {
+        public const string WindowTitle = "Design Document##ArmoredCoreForAnswer";
+
         private readonly ResourceHandler ResourceHandler;
         private readonly AcColorSetPopup ColorPopup;
         private readonly List<TextureHandle> ThumbnailsCache;
         private DesignDocument Data;
         private bool disposedValue;
+
+        string IView.WindowTitle => WindowTitle;
 
         public DesignDocumentView(ResourceHandler resourceHandler, AcColorSetPopup colorPopup)
         {
@@ -36,11 +40,13 @@ namespace AcSaveConverter.Editors.AcfaEditor.Views
             ReloadThumbnails();
         }
 
-        public void Display()
+        public bool Display()
         {
+            bool visible = false;
             EditorDecorator.SetupWindow();
-            if (ImGui.Begin("Design Document"))
+            if (ImGui.Begin(WindowTitle))
             {
+                visible = true;
                 for (int i = 0; i < Data.Designs.Count; i++)
                 {
                     var design = Data.Designs[i];
@@ -54,6 +60,7 @@ namespace AcSaveConverter.Editors.AcfaEditor.Views
             }
 
             ImGui.End();
+            return visible;
         }
 
         public void Load(string path)

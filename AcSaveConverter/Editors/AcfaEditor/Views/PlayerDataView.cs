@@ -8,24 +8,31 @@ using System.Text;
 
 namespace AcSaveConverter.Editors.AcfaEditor.Views
 {
-    public class PlayerDataView
+    public class PlayerDataView : IView
     {
+        public const string WindowTitle = "Player Data##ArmoredCoreForAnswer";
         private PlayerData Data;
+        private bool disposedValue;
+
+        string IView.WindowTitle => WindowTitle;
 
         public PlayerDataView()
         {
             Data = new PlayerData();
         }
 
-        public void Display()
+        public bool Display()
         {
+            bool visible = false;
             EditorDecorator.SetupWindow();
-            if (ImGui.Begin("Player Data"))
+            if (ImGui.Begin(WindowTitle))
             {
+                visible = true;
                 ShowProperties(Data);
             }
 
             ImGui.End();
+            return visible;
         }
 
         private void ShowProperties(PlayerData data)
@@ -215,5 +222,29 @@ namespace AcSaveConverter.Editors.AcfaEditor.Views
 
         public PlayerData GetData()
             => Data;
+
+        #region IDisposable
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposedValue)
+            {
+                if (disposing)
+                {
+
+                }
+
+                disposedValue = true;
+            }
+        }
+
+        public void Dispose()
+        {
+            // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
+            Dispose(disposing: true);
+            GC.SuppressFinalize(this);
+        }
+
+        #endregion
     }
 }

@@ -13,12 +13,12 @@ namespace AcSaveConverter.Editors.AcfaEditor.Utilities
             desdoc.Write(Path.Combine(folder, "DESDOC.DAT"), utf16, xbox);
             if (xbox)
             {
-                string thumbnailName = Path.Combine("ArmoredCoreForAnswer", "icon360.png");
+                string thumbnailName = Path.Combine("ArmoredCoreForAnswer", "icon_360.png");
                 AssetPath.CopyImageTo(thumbnailName, "__thumbnail.png", folder);
             }
             else
             {
-                string iconName = Path.Combine("ArmoredCoreForAnswer", "icon0.png");
+                string iconName = Path.Combine("ArmoredCoreForAnswer", "icon0_design.png");
                 AssetPath.CopyImageTo(iconName, "ICON0.PNG", folder);
 
                 string picName = Path.Combine("ArmoredCoreForAnswer", "pic1_design.png");

@@ -9,24 +9,31 @@ using System.Drawing;
 
 namespace AcSaveConverter.Editors.AcfaEditor.Views
 {
-    public class PaintView
+    public class PaintView : IView
     {
+        public const string WindowTitle = "Paint##ArmoredCoreForAnswer";
         private Paint Data;
+        private bool disposedValue;
+
+        string IView.WindowTitle => WindowTitle;
 
         public PaintView()
         {
             Data = new Paint();
         }
 
-        public void Display()
+        public bool Display()
         {
+            bool visible = false;
             EditorDecorator.SetupWindow();
-            if (ImGui.Begin("Paint"))
+            if (ImGui.Begin(WindowTitle))
             {
+                visible = true;
                 ShowProperties(Data);
             }
 
             ImGui.End();
+            return visible;
         }
 
         private void ShowProperties(Paint data)
@@ -96,5 +103,29 @@ namespace AcSaveConverter.Editors.AcfaEditor.Views
 
         public Paint GetData()
             => Data;
+
+        #region IDisposable
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposedValue)
+            {
+                if (disposing)
+                {
+
+                }
+
+                disposedValue = true;
+            }
+        }
+
+        public void Dispose()
+        {
+            // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
+            Dispose(disposing: true);
+            GC.SuppressFinalize(this);
+        }
+
+        #endregion
     }
 }
